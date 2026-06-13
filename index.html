@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A futuristic, premium To-Do Web Application with dashboard, glassmorphism UI, task reminders, CSV export, drag-and-drop, and dark/light modes.">
+    <meta name="theme-color" content="#060814">
+    <title>Futuristic To-Do Web Application | Task 04</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS Link -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Particle Canvas Background -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Glowing Background Blobs -->
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+
+    <!-- Main App Container -->
+    <div class="app-container">
+        
+        <!-- Header Actions -->
+        <header class="main-header">
+            <div class="logo-area">
+                <span class="badge-glow">TASK 04</span>
+            </div>
+            <div class="header-actions">
+                <!-- CSV Export Button -->
+                <button id="export-csv-btn" class="btn-action-icon" aria-label="Export tasks to CSV" title="Export tasks to CSV">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    <span>Export CSV</span>
+                </button>
+                <!-- Notification Toggle -->
+                <button id="notification-toggle" class="btn-action-icon" aria-label="Toggle notifications" title="Toggle task reminders">
+                    <svg id="bell-icon" class="bell-ringing" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                    <span>Reminders</span>
+                </button>
+                <!-- Theme Switcher -->
+                <button id="theme-switch-btn" class="btn-action-icon theme-toggle-btn" aria-label="Toggle light/dark theme" title="Toggle Light/Dark Theme">
+                    <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <span id="theme-text">Dark Mode</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="glow-text">TO-DO</span>
+                    <span class="sub-glow-text">WEB APPLICATION</span>
+                </h1>
+                <p class="hero-subtitle">Optimize workflow, increase focus, and conquer your goals with cybernetic efficiency.</p>
+            </div>
+            <div class="hero-illustration">
+                <div class="illustration-container">
+                    <!-- Futuristic Animated SVG -->
+                    <svg class="futuristic-svg" viewBox="0 0 200 200" width="100%" height="100%">
+                        <!-- Outer rotating ring -->
+                        <circle cx="100" cy="100" r="80" stroke="url(#cyan-glow)" stroke-width="2" fill="none" stroke-dasharray="10 30" class="rotate-clockwise"></circle>
+                        <!-- Middle rotating ring -->
+                        <circle cx="100" cy="100" r="65" stroke="url(#magenta-glow)" stroke-width="1.5" stroke-dasharray="150 40" fill="none" class="rotate-counter-clockwise"></circle>
+                        <!-- Inner hexagon -->
+                        <polygon points="100,55 139,78 139,122 100,145 61,122 61,78" stroke="rgba(255,255,255,0.15)" stroke-width="1" fill="url(#hex-grad)" class="pulse-scale"></polygon>
+                        <!-- Center Core -->
+                        <circle cx="100" cy="100" r="25" fill="none" stroke="#00f2fe" stroke-width="3" class="pulse-glow"></circle>
+                        <!-- Animated Core Nodes -->
+                        <circle cx="100" cy="55" r="4" fill="#00f2fe"></circle>
+                        <circle cx="139" cy="122" r="4" fill="#f355da"></circle>
+                        <circle cx="61" cy="122" r="4" fill="#00ff87"></circle>
+                        <!-- Checklist ticks inside core -->
+                        <path d="M92 100 l5 5 l10 -10" stroke="#00f2fe" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" class="check-draw"></path>
+                        
+                        <!-- Definitions -->
+                        <defs>
+                            <linearGradient id="cyan-glow" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#00f2fe" />
+                                <stop offset="100%" stop-color="#4facfe" />
+                            </linearGradient>
+                            <linearGradient id="magenta-glow" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#f355da" stop-opacity="0.8" />
+                                <stop offset="100%" stop-color="#7000ff" stop-opacity="0.8" />
+                            </linearGradient>
+                            <linearGradient id="hex-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="rgba(0, 242, 254, 0.05)" />
+                                <stop offset="100%" stop-color="rgba(243, 85, 218, 0.05)" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section class="dashboard-section">
+            <!-- Total Tasks Card -->
+            <div class="dash-card card-total">
+                <div class="dash-card-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00f2fe" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="8" y1="6" x2="21" y2="6"></line>
+                        <line x1="8" y1="12" x2="21" y2="12"></line>
+                        <line x1="8" y1="18" x2="21" y2="18"></line>
+                        <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                        <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                        <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                    </svg>
+                </div>
+                <div class="dash-card-info">
+                    <h3 id="stat-total" class="dash-card-value">0</h3>
+                    <p class="dash-card-label">Total Tasks</p>
+                </div>
+                <div class="card-glow-bg glow-cyan"></div>
+            </div>
+
+            <!-- Pending Tasks Card -->
+            <div class="dash-card card-pending">
+                <div class="dash-card-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffb000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                </div>
+                <div class="dash-card-info">
+                    <h3 id="stat-pending" class="dash-card-value">0</h3>
+                    <p class="dash-card-label">Pending Tasks</p>
+                </div>
+                <div class="card-glow-bg glow-orange"></div>
+            </div>
+
+            <!-- Completed Tasks Card -->
+            <div class="dash-card card-completed">
+                <div class="dash-card-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00ff87" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                </div>
+                <div class="dash-card-info">
+                    <h3 id="stat-completed" class="dash-card-value">0</h3>
+                    <p class="dash-card-label">Completed Tasks</p>
+                </div>
+                <div class="card-glow-bg glow-green"></div>
+            </div>
+
+            <!-- Completion Rate Card (with custom progress ring) -->
+            <div class="dash-card card-completion-rate">
+                <div class="progress-ring-container">
+                    <svg class="progress-ring" width="70" height="70">
+                        <circle class="progress-ring-bg" stroke="rgba(255,255,255,0.06)" stroke-width="6" fill="transparent" r="28" cx="35" cy="35" />
+                        <circle id="progress-ring-bar" class="progress-ring-bar" stroke="url(#progress-grad)" stroke-width="6" fill="transparent" r="28" cx="35" cy="35" stroke-dasharray="175.93" stroke-dashoffset="175.93" stroke-linecap="round" />
+                        <defs>
+                            <linearGradient id="progress-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#f355da" />
+                                <stop offset="100%" stop-color="#00f2fe" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <div id="stat-percentage" class="progress-percentage">0%</div>
+                </div>
+                <div class="dash-card-info">
+                    <h3 class="dash-card-title-rate">Completion</h3>
+                    <p class="dash-card-label">Overall Rate</p>
+                </div>
+                <div class="card-glow-bg glow-violet"></div>
+            </div>
+        </section>
+
+        <!-- Main Workspace -->
+        <main class="workspace-grid">
+            
+            <!-- Left Side: Task Creation Panel -->
+            <section class="task-form-panel glass-panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">
+                        <svg class="neon-icon-svg cyan" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        <span>Initialize Task</span>
+                    </h2>
+                </div>
+
+                <form id="task-form" novalidate>
+                    <!-- Task Input Group -->
+                    <div class="input-group">
+                        <label for="task-text-input">Core Directive</label>
+                        <div class="input-glow-wrapper">
+                            <input type="text" id="task-text-input" placeholder="What needs to be accomplished?" autocomplete="off" required>
+                            <span class="input-glow-bar"></span>
+                        </div>
+                        <span class="error-msg" id="task-text-error">Required fields must be defined</span>
+                    </div>
+
+                    <!-- Category Selector -->
+                    <div class="input-group">
+                        <label>Category Group</label>
+                        <div class="category-grid">
+                            <label class="category-pill-label">
+                                <input type="radio" name="task-category" value="Work" checked>
+                                <span class="category-pill">
+                                    <svg class="pill-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                                        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                                    </svg>
+                                    Work
+                                </span>
+                            </label>
+                            <label class="category-pill-label">
+                                <input type="radio" name="task-category" value="Personal">
+                                <span class="category-pill">
+                                    <svg class="pill-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                        <circle cx="12" cy="7" r="4"></circle>
+                                    </svg>
+                                    Personal
+                                </span>
+                            </label>
+                            <label class="category-pill-label">
+                                <input type="radio" name="task-category" value="Shopping">
+                                <span class="category-pill">
+                                    <svg class="pill-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="9" cy="21" r="1"></circle>
+                                        <circle cx="20" cy="21" r="1"></circle>
+                                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                                    </svg>
+                                    Shopping
+                                </span>
+                            </label>
+                            <label class="category-pill-label">
+                                <input type="radio" name="task-category" value="Wellness">
+                                <span class="category-pill">
+                                    <svg class="pill-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                                    </svg>
+                                    Wellness
+                                </span>
+                            </label>
+                            <label class="category-pill-label">
+                                <input type="radio" name="task-category" value="Ideas">
+                                <span class="category-pill">
+                                    <svg class="pill-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M9 18h6"></path>
+                                        <path d="M10 22h4"></path>
+                                        <path d="M15.09 14c.18-.33.3-.68.37-1.04.22-1.11-.1-2.24-.87-3.01A5.002 5.002 0 0 0 7.04 12c.07.36.19.71.37 1.04C8.42 14.88 9 16.3 9 18h6c0-1.7.58-3.12 1.09-4z"></path>
+                                    </svg>
+                                    Ideas
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Priority Selector -->
+                    <div class="input-group">
+                        <label>Priority Tier</label>
+                        <div class="priority-selector">
+                            <label class="priority-radio-label">
+                                <input type="radio" name="task-priority" value="low" checked>
+                                <span class="priority-pill low">
+                                    <span class="pill-dot"></span>
+                                    Low Priority
+                                </span>
+                            </label>
+                            <label class="priority-radio-label">
+                                <input type="radio" name="task-priority" value="medium">
+                                <span class="priority-pill medium">
+                                    <span class="pill-dot"></span>
+                                    Medium Tier
+                                </span>
+                            </label>
+                            <label class="priority-radio-label">
+                                <input type="radio" name="task-priority" value="high">
+                                <span class="priority-pill high">
+                                    <span class="pill-dot"></span>
+                                    High Priority
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Date & Time Row -->
+                    <div class="datetime-row">
+                        <div class="input-group">
+                            <label for="task-due-date">Due Date</label>
+                            <div class="input-glow-wrapper">
+                                <input type="date" id="task-due-date" required>
+                                <span class="input-glow-bar"></span>
+                            </div>
+                            <span class="error-msg" id="task-date-error">Define a due date</span>
+                        </div>
+                        <div class="input-group">
+                            <label for="task-due-time">Due Time</label>
+                            <div class="input-glow-wrapper">
+                                <input type="time" id="task-due-time" required>
+                                <span class="input-glow-bar"></span>
+                            </div>
+                            <span class="error-msg" id="task-time-error">Define target time</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="submit-task-btn" class="btn-submit-glow">
+                        <span class="btn-text">Generate Directive</span>
+                        <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Right Side: Task Grid / Dashboard -->
+            <section class="task-list-panel glass-panel">
+                <!-- Toolbar for Searching & Sorting & Filtering -->
+                <div class="toolbar-header">
+                    <!-- Search Input -->
+                    <div class="search-wrapper">
+                        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <input type="text" id="search-input" placeholder="Search tasks by title or tag..." aria-label="Search tasks">
+                        <button id="clear-search-btn" class="clear-search-btn" style="display: none;" aria-label="Clear search">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Filter Options -->
+                    <div class="filters-row">
+                        <div class="filter-tabs" role="tablist">
+                            <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All</button>
+                            <button class="filter-tab" data-filter="active" role="tab" aria-selected="false">Active</button>
+                            <button class="filter-tab" data-filter="completed" role="tab" aria-selected="false">Completed</button>
+                            <button class="filter-tab" data-filter="overdue" role="tab" aria-selected="false">Overdue</button>
+                        </div>
+                        
+                        <!-- Sort Menu -->
+                        <div class="sort-wrapper">
+                            <label for="sort-select" class="visually-hidden">Sort Tasks</label>
+                            <select id="sort-select">
+                                <option value="dueDateAsc">Due: Soonest First</option>
+                                <option value="dueDateDesc">Due: Latest First</option>
+                                <option value="priorityHigh">Priority: High to Low</option>
+                                <option value="priorityLow">Priority: Low to High</option>
+                                <option value="createdNewest">Created: Newest First</option>
+                                <option value="createdOldest">Created: Oldest First</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Drag-and-Drop Hint -->
+                <div class="drag-hint">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="4" y1="8" x2="20" y2="8"></line>
+                        <line x1="4" y1="16" x2="20" y2="16"></line>
+                    </svg>
+                    <span>Drag and drop tasks to prioritize manually</span>
+                </div>
+
+                <!-- Task List Container -->
+                <div class="task-list-container">
+                    <ul class="task-list" id="task-list" aria-label="Active Tasks List">
+                        <!-- Dynamic items injected here -->
+                    </ul>
+                    
+                    <!-- Empty State -->
+                    <div class="empty-state" id="empty-state" style="display: none;">
+                        <svg class="empty-svg" viewBox="0 0 100 100" width="100" height="100">
+                            <circle cx="50" cy="50" r="40" stroke="rgba(255,255,255,0.05)" stroke-width="2" fill="none"></circle>
+                            <path d="M35 50 L45 60 L65 40" stroke="rgba(255,255,255,0.1)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+                            <circle cx="35" cy="50" r="2" fill="#f355da" class="floating-p"></circle>
+                            <circle cx="65" cy="40" r="2.5" fill="#00f2fe" class="floating-p-2"></circle>
+                        </svg>
+                        <h4>No Directives Found</h4>
+                        <p>All objectives are fully executed. Create a new directive to proceed.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Inline Task Editing Modal (Glassmorphic Backdrop Overlay) -->
+    <div id="edit-modal" class="modal-overlay" aria-hidden="true" role="dialog">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h3>Modify Directive</h3>
+                <button id="close-modal-btn" class="btn-close-modal" aria-label="Close dialog">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <form id="edit-task-form" novalidate>
+                <input type="hidden" id="edit-task-id">
+                
+                <div class="input-group">
+                    <label for="edit-task-text">Task Directive</label>
+                    <div class="input-glow-wrapper">
+                        <input type="text" id="edit-task-text" placeholder="Update description" required>
+                        <span class="input-glow-bar"></span>
+                    </div>
+                    <span class="error-msg" id="edit-text-error">Field cannot be empty</span>
+                </div>
+
+                <div class="input-group">
+                    <label>Category Group</label>
+                    <div class="category-grid">
+                        <label class="category-pill-label">
+                            <input type="radio" name="edit-task-category" value="Work">
+                            <span class="category-pill">Work</span>
+                        </label>
+                        <label class="category-pill-label">
+                            <input type="radio" name="edit-task-category" value="Personal">
+                            <span class="category-pill">Personal</span>
+                        </label>
+                        <label class="category-pill-label">
+                            <input type="radio" name="edit-task-category" value="Shopping">
+                            <span class="category-pill">Shopping</span>
+                        </label>
+                        <label class="category-pill-label">
+                            <input type="radio" name="edit-task-category" value="Wellness">
+                            <span class="category-pill">Wellness</span>
+                        </label>
+                        <label class="category-pill-label">
+                            <input type="radio" name="edit-task-category" value="Ideas">
+                            <span class="category-pill">Ideas</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Priority Tier</label>
+                    <div class="priority-selector">
+                        <label class="priority-radio-label">
+                            <input type="radio" name="edit-task-priority" value="low">
+                            <span class="priority-pill low">Low</span>
+                        </label>
+                        <label class="priority-radio-label">
+                            <input type="radio" name="edit-task-priority" value="medium">
+                            <span class="priority-pill medium">Medium</span>
+                        </label>
+                        <label class="priority-radio-label">
+                            <input type="radio" name="edit-task-priority" value="high">
+                            <span class="priority-pill high">High</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="datetime-row">
+                    <div class="input-group">
+                        <label for="edit-task-due-date">Due Date</label>
+                        <div class="input-glow-wrapper">
+                            <input type="date" id="edit-task-due-date" required>
+                            <span class="input-glow-bar"></span>
+                        </div>
+                        <span class="error-msg" id="edit-date-error">Must set a valid date</span>
+                    </div>
+                    <div class="input-group">
+                        <label for="edit-task-due-time">Due Time</label>
+                        <div class="input-glow-wrapper">
+                            <input type="time" id="edit-task-due-time" required>
+                            <span class="input-glow-bar"></span>
+                        </div>
+                        <span class="error-msg" id="edit-time-error">Must set a valid time</span>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" id="cancel-edit-btn" class="btn-cancel">Discard</button>
+                    <button type="submit" class="btn-save-glow">Commit Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Custom In-App Toast Alerts Container -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <!-- Script Link -->
+    <script src="app.js" defer></script>
+</body>
+</html>
